@@ -1,0 +1,440 @@
+/* Matrix Contact Section - Terminal Interface */
+.contact {
+  position: relative;
+  padding: 100px 0;
+  background: var(--matrix-dark);
+  color: var(--matrix-primary);
+  overflow: hidden;
+}
+
+/* Matrix Background */
+.matrix-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0.06;
+}
+
+.matrix-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.1) 1px, transparent 1px);
+  background-size: 30px 30px;
+  animation: matrixShift 30s linear infinite;
+}
+
+@keyframes matrixShift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(30px, 30px); }
+}
+
+/* Container */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Terminal Window */
+.terminal-window {
+  background: rgba(13, 17, 23, 0.95);
+  border: 2px solid var(--matrix-primary);
+  border-radius: var(--border-radius-md);
+  box-shadow: 
+    0 0 30px rgba(0, 255, 65, 0.3),
+    inset 0 0 20px rgba(0, 255, 65, 0.05);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+/* Terminal Header */
+.terminal-header {
+  background: rgba(33, 38, 45, 0.8);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--matrix-gray);
+}
+
+.terminal-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.control-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: block;
+}
+
+.control-dot.red { background: #ff5f57; }
+.control-dot.yellow { background: #ffbd2e; }
+.control-dot.green { background: #28ca42; }
+
+.terminal-title {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--matrix-primary);
+  font-weight: 500;
+}
+
+/* Terminal Body */
+.terminal-body {
+  padding: 2rem;
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  position: relative;
+}
+
+/* Command Line */
+.command-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.prompt {
+  color: var(--matrix-secondary);
+  font-weight: 600;
+  user-select: none;
+}
+
+.command {
+  color: var(--matrix-white);
+  font-weight: 500;
+}
+
+.cursor {
+  background: var(--matrix-primary);
+  color: var(--matrix-dark);
+  animation: blink 1.5s infinite;
+  font-weight: bold;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Contact Output */
+.contact-output {
+  margin: 1.5rem 0;
+}
+
+.output-line {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.timestamp {
+  color: var(--matrix-gray);
+  font-size: 0.8rem;
+  user-select: none;
+}
+
+.message {
+  color: var(--matrix-white);
+}
+
+.message.success {
+  color: var(--matrix-primary);
+}
+
+/* Contact Methods */
+.contact-methods {
+  margin: 2rem 0;
+}
+
+.contact-section {
+  margin-bottom: 2.5rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  border-radius: var(--border-radius-md);
+  background: rgba(0, 255, 65, 0.02);
+  transition: var(--transition-normal);
+}
+
+.contact-section:hover {
+  border-color: var(--matrix-primary);
+  background: rgba(0, 255, 65, 0.05);
+  box-shadow: var(--matrix-glow);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--matrix-primary);
+  font-weight: 500;
+}
+
+/* Contact Method */
+.contact-method {
+  margin-left: 1.5rem;
+  border-left: 2px solid rgba(0, 255, 65, 0.3);
+  padding-left: 1.5rem;
+}
+
+.method-info {
+  display: flex;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.label {
+  color: var(--matrix-secondary);
+  min-width: 150px;
+  font-weight: 500;
+}
+
+.value {
+  color: var(--matrix-white);
+  font-weight: 400;
+}
+
+.method-description {
+  margin-bottom: 1rem;
+}
+
+.comment {
+  color: var(--matrix-gray);
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+.method-action {
+  margin-top: 1rem;
+}
+
+.contact-btn {
+  background: transparent;
+  border: 2px solid var(--matrix-primary);
+  color: var(--matrix-primary);
+  padding: 0.5rem 1.5rem;
+  border-radius: var(--border-radius-sm);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-normal);
+  display: inline-block;
+}
+
+.contact-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--matrix-gradient);
+  transition: var(--transition-normal);
+  z-index: -1;
+}
+
+.contact-btn:hover::before {
+  left: 0;
+}
+
+.contact-btn:hover {
+  color: var(--matrix-dark);
+  box-shadow: var(--matrix-glow);
+  transform: translateY(-2px);
+}
+
+/* Availability */
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.status-indicator {
+  color: var(--matrix-primary);
+  font-size: 1.2rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.status-text {
+  color: var(--matrix-primary);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* Contact Summary */
+.contact-summary {
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--matrix-primary);
+  border-radius: var(--border-radius-md);
+  background: rgba(0, 255, 65, 0.05);
+}
+
+.availability-output {
+  margin-left: 1.5rem;
+  border-left: 2px solid rgba(0, 255, 65, 0.3);
+  padding-left: 1.5rem;
+}
+
+.status-line {
+  display: flex;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.status-line .label {
+  color: var(--matrix-secondary);
+  min-width: 140px;
+  font-weight: 500;
+}
+
+.status {
+  color: var(--matrix-white);
+}
+
+.status.employed {
+  color: var(--matrix-primary);
+  font-weight: 600;
+}
+
+.opportunities {
+  color: var(--matrix-white);
+}
+
+.response-time {
+  color: var(--matrix-primary);
+  font-weight: 600;
+}
+
+.preferred {
+  color: var(--matrix-white);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .contact {
+    padding: 80px 0;
+  }
+  
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .terminal-body {
+    padding: 1.5rem;
+  }
+  
+  .contact-section {
+    padding: 1rem;
+  }
+  
+  .method-info {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .label {
+    min-width: auto;
+  }
+  
+  .status-line {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .status-line .label {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .terminal-header {
+    padding: 0.75rem;
+  }
+  
+  .terminal-title {
+    font-size: 0.9rem;
+  }
+  
+  .terminal-body {
+    padding: 1rem;
+  }
+  
+  .contact-section {
+    padding: 0.75rem;
+  }
+  
+  .contact-method {
+    margin-left: 1rem;
+    padding-left: 1rem;
+  }
+  
+  .availability-output {
+    margin-left: 1rem;
+    padding-left: 1rem;
+  }
+  
+  .command-line {
+    font-size: 0.9rem;
+  }
+  
+  .contact-btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .terminal-window {
+    border-width: 3px;
+  }
+  
+  .contact-section {
+    border-width: 2px;
+  }
+  
+  .contact-btn {
+    border-width: 3px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .matrix-lines,
+  .cursor,
+  .status-indicator {
+    animation: none;
+  }
+  
+  .contact-btn:hover {
+    transform: none;
+  }
+}

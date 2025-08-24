@@ -1,0 +1,389 @@
+/* Matrix About Section - Terminal File View */
+.about {
+  position: relative;
+  padding: 100px 0;
+  background: var(--matrix-dark);
+  color: var(--matrix-primary);
+  overflow: hidden;
+}
+
+/* Matrix Background */
+.matrix-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0.08;
+}
+
+.matrix-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  animation: matrixFlow 25s linear infinite;
+}
+
+@keyframes matrixFlow {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(20px, 20px); }
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Terminal Window */
+.terminal-window {
+  background: rgba(13, 17, 23, 0.95);
+  border: 2px solid var(--matrix-primary);
+  border-radius: var(--border-radius-md);
+  box-shadow: 
+    0 0 30px rgba(0, 255, 65, 0.3),
+    inset 0 0 20px rgba(0, 255, 65, 0.05);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+/* Terminal Header */
+.terminal-header {
+  background: rgba(33, 38, 45, 0.8);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--matrix-gray);
+}
+
+.terminal-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.control-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: block;
+}
+
+.control-dot.red { background: #ff5f57; }
+.control-dot.yellow { background: #ffbd2e; }
+.control-dot.green { background: #28ca42; }
+
+.terminal-title {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--matrix-primary);
+  font-weight: 500;
+}
+
+/* Terminal Body */
+.terminal-body {
+  padding: 2rem;
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  position: relative;
+}
+
+/* Command Line */
+.command-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.prompt {
+  color: var(--matrix-secondary);
+  font-weight: 600;
+  user-select: none;
+}
+
+.command {
+  color: var(--matrix-white);
+  font-weight: 500;
+}
+
+.cursor {
+  background: var(--matrix-primary);
+  color: var(--matrix-dark);
+  animation: blink 1.5s infinite;
+  font-weight: bold;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* About Output */
+.about-output {
+  margin: 2rem 0;
+  padding-left: 1rem;
+}
+
+/* Info Sections */
+.info-section {
+  margin-bottom: 2.5rem;
+  border-left: 2px solid rgba(0, 255, 65, 0.3);
+  padding-left: 1.5rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.hash {
+  color: var(--matrix-secondary);
+  font-size: 1.1rem;
+}
+
+.title {
+  color: var(--matrix-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 1rem;
+}
+
+/* Content Block */
+.content-block {
+  margin-left: 1rem;
+  padding: 1rem;
+  background: rgba(0, 255, 65, 0.03);
+  border-radius: var(--border-radius-sm);
+  border: 1px solid rgba(0, 255, 65, 0.1);
+}
+
+/* Properties */
+.property {
+  display: flex;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.key {
+  color: var(--matrix-secondary);
+  min-width: 150px;
+  font-weight: 500;
+}
+
+.value {
+  color: var(--matrix-white);
+  font-weight: 400;
+}
+
+/* Project Lines */
+.project-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.bullet {
+  color: var(--matrix-primary);
+  font-weight: bold;
+  margin-top: 0.1rem;
+}
+
+.text {
+  color: var(--matrix-white);
+  flex: 1;
+}
+
+/* Tech Categories */
+.tech-category {
+  display: flex;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.category-name {
+  color: var(--matrix-secondary);
+  min-width: 100px;
+  font-weight: 500;
+}
+
+.tech-list {
+  color: var(--matrix-white);
+  font-family: var(--font-mono);
+}
+
+/* Achievements */
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem;
+  background: rgba(0, 255, 65, 0.05);
+  border-radius: var(--border-radius-sm);
+  border-left: 3px solid var(--matrix-primary);
+}
+
+.metric {
+  color: var(--matrix-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  min-width: 60px;
+  text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+}
+
+.description {
+  color: var(--matrix-white);
+  font-size: 0.9rem;
+}
+
+/* Output Line */
+.output-line {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.output-text {
+  color: var(--matrix-primary);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Hover Effects */
+.info-section:hover {
+  border-left-color: var(--matrix-primary);
+}
+
+.content-block:hover {
+  background: rgba(0, 255, 65, 0.06);
+  border-color: rgba(0, 255, 65, 0.2);
+}
+
+.achievement:hover {
+  background: rgba(0, 255, 65, 0.08);
+  transform: translateX(5px);
+  transition: var(--transition-normal);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .about {
+    padding: 80px 0;
+  }
+  
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .terminal-body {
+    padding: 1.5rem;
+  }
+  
+  .property {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .key {
+    min-width: auto;
+  }
+  
+  .tech-category {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .category-name {
+    min-width: auto;
+  }
+  
+  .achievement {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .metric {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .terminal-header {
+    padding: 0.75rem;
+  }
+  
+  .terminal-title {
+    font-size: 0.9rem;
+  }
+  
+  .terminal-body {
+    padding: 1rem;
+  }
+  
+  .command-line {
+    font-size: 0.9rem;
+  }
+  
+  .about-output {
+    padding-left: 0.5rem;
+  }
+  
+  .info-section {
+    padding-left: 1rem;
+  }
+  
+  .content-block {
+    margin-left: 0.5rem;
+    padding: 0.75rem;
+  }
+  
+  .title {
+    font-size: 0.9rem;
+  }
+  
+  .property,
+  .project-line,
+  .tech-category {
+    font-size: 0.85rem;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .terminal-window {
+    border-width: 3px;
+  }
+  
+  .content-block {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .matrix-lines,
+  .cursor {
+    animation: none;
+  }
+  
+  .achievement:hover {
+    transform: none;
+  }
+}

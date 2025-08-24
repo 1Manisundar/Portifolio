@@ -1,0 +1,86 @@
+<header class="header" #header>
+  <div class="matrix-header-bg"></div>
+  <div class="container">
+    <div class="nav-brand">
+      <div class="brand-logo">
+        <div class="terminal-prompt">
+          <span class="prompt-symbol">$</span>
+          <span class="logo-text">mani@cognizant</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-subtitle">Software Engineer</span>
+        </div>
+      </div>
+    </div>
+    
+    <nav class="nav" #nav>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="#home" class="nav-link" (click)="setActiveLink($event)">
+            <span class="link-text">Home</span>
+            <div class="link-underline"></div>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#about" class="nav-link" (click)="setActiveLink($event)">
+            <span class="link-text">About</span>
+            <div class="link-underline"></div>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#skills" class="nav-link" (click)="setActiveLink($event)">
+            <span class="link-text">Skills</span>
+            <div class="link-underline"></div>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#projects" class="nav-link" (click)="setActiveLink($event)">
+            <span class="link-text">Projects</span>
+            <div class="link-underline"></div>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#contact" class="nav-link" (click)="setActiveLink($event)">
+            <span class="link-text">Contact</span>
+            <div class="link-underline"></div>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <div class="nav-actions">
+      <a href="mailto:chsundar999@gmail.com" class="matrix-btn">
+        <span class="btn-text">./contact.sh</span>
+        <div class="btn-glow"></div>
+      </a>
+    </div>
+    
+    <div class="nav-toggle" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen">
+      <span class="hamburger-line line-1"></span>
+      <span class="hamburger-line line-2"></span>
+      <span class="hamburger-line line-3"></span>
+    </div>
+  </div>
+  
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-overlay" [class.active]="isMobileMenuOpen" (click)="closeMobileMenu()">
+    <div class="mobile-menu" (click)="$event.stopPropagation()">
+      <div class="mobile-header">
+        <h3>Navigation</h3>
+        <button class="close-btn" (click)="closeMobileMenu()">✕</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link" (click)="closeMobileMenu()">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link" (click)="closeMobileMenu()">About</a></li>
+        <li><a href="#skills" class="mobile-nav-link" (click)="closeMobileMenu()">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link" (click)="closeMobileMenu()">Projects</a></li>
+        <li><a href="#contact" class="mobile-nav-link" (click)="closeMobileMenu()">Contact</a></li>
+      </ul>
+      <div class="mobile-actions">
+        <a href="mailto:chsundar999@gmail.com" class="mobile-hire-btn">
+          Get In Touch
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

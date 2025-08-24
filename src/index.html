@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mani Sundar Chollangi - Full Stack Developer Portfolio</title>
+  <meta name="description" content="Mani Sundar Chollangi - Full Stack Developer specializing in Angular, React, Node.js, and modern web technologies. View my portfolio and get in touch.">
+  <meta name="keywords" content="Full Stack Developer, Angular, React, Node.js, JavaScript, TypeScript, Web Development, Software Engineer">
+  <meta name="author" content="Mani Sundar Chollangi">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <app-root></app-root>
+  
+  <!-- AOS (Animate On Scroll) Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS with faster settings
+    document.addEventListener('DOMContentLoaded', function() {
+      AOS.init({
+        duration: 400,
+        easing: 'ease-out',
+        once: true,
+        offset: 30,
+        delay: 0,
+        disable: window.innerWidth < 768 // Disable on mobile for better performance
+      });
+    });
+  </script>
+</body>
+</html>

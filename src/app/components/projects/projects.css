@@ -1,0 +1,419 @@
+/* Matrix Projects Section - Terminal File System Style */
+.projects {
+  position: relative;
+  padding: 100px 0;
+  background: var(--matrix-dark);
+  color: var(--matrix-primary);
+  overflow: hidden;
+}
+
+/* Matrix Background */
+.matrix-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0.05;
+}
+
+.matrix-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.1) 1px, transparent 1px);
+  background-size: 25px 25px;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(25px, 25px); }
+}
+
+/* Container */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Terminal Window */
+.terminal-window {
+  background: rgba(13, 17, 23, 0.95);
+  border: 2px solid var(--matrix-primary);
+  border-radius: var(--border-radius-md);
+  box-shadow: 
+    0 0 30px rgba(0, 255, 65, 0.3),
+    inset 0 0 20px rgba(0, 255, 65, 0.05);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  animation: terminalPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes terminalPulse {
+  from { box-shadow: 0 0 30px rgba(0, 255, 65, 0.3), inset 0 0 20px rgba(0, 255, 65, 0.05); }
+  to { box-shadow: 0 0 50px rgba(0, 255, 65, 0.4), inset 0 0 30px rgba(0, 255, 65, 0.1); }
+}
+
+/* Terminal Header */
+.terminal-header {
+  background: rgba(33, 38, 45, 0.8);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--matrix-gray);
+}
+
+.terminal-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.control-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: block;
+}
+
+.control-dot.red { background: #ff5f57; }
+.control-dot.yellow { background: #ffbd2e; }
+.control-dot.green { background: #28ca42; }
+
+.terminal-title {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--matrix-primary);
+  font-weight: 500;
+}
+
+/* Terminal Body */
+.terminal-body {
+  padding: 2rem;
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  position: relative;
+}
+
+/* Command Line */
+.command-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.prompt {
+  color: var(--matrix-secondary);
+  font-weight: 600;
+  user-select: none;
+}
+
+.command {
+  color: var(--matrix-white);
+  font-weight: 500;
+}
+
+.cursor {
+  background: var(--matrix-primary);
+  color: var(--matrix-dark);
+  animation: blink 1.5s infinite;
+  font-weight: bold;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Projects Listing */
+.projects-listing {
+  margin: 2rem 0;
+}
+
+.listing-header {
+  display: grid;
+  grid-template-columns: 120px 100px 100px 1fr;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid var(--matrix-primary);
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--matrix-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Project Entry */
+.project-entry {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  border-radius: var(--border-radius-md);
+  background: rgba(0, 255, 65, 0.02);
+  transition: var(--transition-normal);
+  position: relative;
+}
+
+.project-entry:hover {
+  border-color: var(--matrix-primary);
+  background: rgba(0, 255, 65, 0.05);
+  box-shadow: var(--matrix-glow);
+  transform: translateY(-2px);
+}
+
+.file-info {
+  display: grid;
+  grid-template-columns: 120px 100px 100px 30px 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.permissions {
+  font-family: var(--font-mono);
+  color: var(--matrix-gray);
+  font-size: 0.85rem;
+}
+
+.size {
+  color: var(--matrix-secondary);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.date {
+  color: var(--matrix-gray);
+  font-size: 0.85rem;
+}
+
+.file-icon {
+  font-size: 1.2rem;
+}
+
+.project-name {
+  color: var(--matrix-primary);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Project Details */
+.project-details {
+  margin-left: 2rem;
+  border-left: 2px solid rgba(0, 255, 65, 0.3);
+  padding-left: 1.5rem;
+}
+
+.project-description {
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  color: var(--matrix-white);
+}
+
+.highlight {
+  color: var(--matrix-primary);
+  font-weight: 600;
+}
+
+.project-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.stat {
+  font-size: 0.85rem;
+  color: var(--matrix-gray);
+  background: rgba(0, 255, 65, 0.1);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid rgba(0, 255, 65, 0.2);
+}
+
+.project-impact {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.impact-label {
+  color: var(--matrix-secondary);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.impact-desc {
+  color: var(--matrix-white);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Terminal Summary */
+.terminal-summary {
+  margin: 3rem 0 2rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--matrix-primary);
+  border-radius: var(--border-radius-md);
+  background: rgba(0, 255, 65, 0.05);
+}
+
+.summary-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.summary-output {
+  margin-left: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.summary-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+}
+
+.label {
+  color: var(--matrix-gray);
+  font-size: 0.9rem;
+}
+
+.value {
+  color: var(--matrix-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .listing-header,
+  .file-info {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  
+  .listing-header {
+    display: none;
+  }
+  
+  .file-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .project-details {
+    margin-left: 0;
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid rgba(0, 255, 65, 0.3);
+    padding-top: 1rem;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects {
+    padding: 80px 0;
+  }
+  
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .terminal-body {
+    padding: 1.5rem;
+  }
+  
+  .project-entry {
+    padding: 1rem;
+  }
+  
+  .project-stats {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .summary-output {
+    grid-template-columns: 1fr;
+  }
+  
+  .project-impact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .terminal-header {
+    padding: 0.75rem;
+  }
+  
+  .terminal-title {
+    font-size: 0.9rem;
+  }
+  
+  .terminal-body {
+    padding: 1rem;
+  }
+  
+  .command-line {
+    font-size: 0.9rem;
+  }
+  
+  .project-description {
+    font-size: 0.9rem;
+  }
+  
+  .stat {
+    font-size: 0.8rem;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .terminal-window {
+    border-width: 3px;
+  }
+  
+  .project-entry {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .matrix-grid,
+  .terminal-window,
+  .cursor {
+    animation: none;
+  }
+  
+  .project-entry:hover {
+    transform: none;
+  }
+}

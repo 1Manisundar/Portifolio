@@ -1,0 +1,366 @@
+/* Matrix Skills Section - Terminal Style */
+.skills {
+  position: relative;
+  padding: 100px 0;
+  background: var(--matrix-dark);
+  color: var(--matrix-primary);
+  overflow: hidden;
+}
+
+/* Matrix Background */
+.matrix-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0.1;
+}
+
+.matrix-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.1) 1px, transparent 1px);
+  background-size: 30px 30px;
+  animation: matrixMove 15s linear infinite;
+}
+
+@keyframes matrixMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(30px, 30px); }
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Terminal Header */
+.terminal-header {
+  background: rgba(33, 38, 45, 0.9);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+  border: 2px solid var(--matrix-primary);
+  border-bottom: 1px solid var(--matrix-gray);
+  margin-bottom: 0;
+}
+
+.terminal-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.control-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: block;
+}
+
+.control-dot.red { background: #ff5f57; }
+.control-dot.yellow { background: #ffbd2e; }
+.control-dot.green { background: #28ca42; }
+
+.terminal-title {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--matrix-primary);
+  font-weight: 500;
+}
+
+/* Terminal Content */
+.terminal-content {
+  background: rgba(13, 17, 23, 0.95);
+  border: 2px solid var(--matrix-primary);
+  border-top: none;
+  border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+  padding: 2rem;
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  box-shadow: 
+    0 0 30px rgba(0, 255, 65, 0.2),
+    inset 0 0 20px rgba(0, 255, 65, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+/* Command Line */
+.command-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.prompt {
+  color: var(--matrix-secondary);
+  font-weight: 600;
+  user-select: none;
+}
+
+.command {
+  color: var(--matrix-white);
+  font-weight: 500;
+}
+
+.cursor {
+  background: var(--matrix-primary);
+  color: var(--matrix-dark);
+  animation: blink 1.5s infinite;
+  font-weight: bold;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Skills Output */
+.skills-output {
+  margin-bottom: 2rem;
+}
+
+.output-line {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.timestamp {
+  color: var(--matrix-gray);
+  font-size: 0.8rem;
+  user-select: none;
+}
+
+.message {
+  color: var(--matrix-white);
+}
+
+.message.success {
+  color: var(--matrix-primary);
+}
+
+/* Skills Analysis */
+.skills-analysis {
+  margin: 2rem 0;
+}
+
+.output-section {
+  margin-bottom: 3rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--matrix-primary);
+  font-weight: 500;
+}
+
+.skill-category {
+  margin-left: 1.5rem;
+  border-left: 2px solid rgba(0, 255, 65, 0.3);
+  padding-left: 2rem;
+}
+
+.category-title {
+  color: var(--matrix-secondary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.skill-item {
+  display: grid;
+  grid-template-columns: 140px 1fr 80px;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.1);
+  transition: var(--transition-normal);
+}
+
+.skill-item:hover {
+  background: rgba(0, 255, 65, 0.05);
+  border-bottom-color: rgba(0, 255, 65, 0.3);
+  transform: translateX(5px);
+}
+
+.skill-name {
+  color: var(--matrix-white);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.skill-bar {
+  position: relative;
+  background: rgba(0, 255, 65, 0.1);
+  border-radius: var(--border-radius-sm);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid rgba(0, 255, 65, 0.2);
+}
+
+.skill-progress {
+  position: relative;
+}
+
+.progress-text {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--matrix-primary);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.skill-years {
+  color: var(--matrix-gray);
+  font-size: 0.8rem;
+  text-align: right;
+  font-style: italic;
+}
+
+/* Terminal Summary */
+.terminal-summary {
+  margin: 2rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(0, 255, 65, 0.2);
+  border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+}
+
+/* Progress Animation */
+.skill-progress[data-progress] {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-progress::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: rgba(0, 255, 65, 0.2);
+  width: 0%;
+  border-radius: var(--border-radius-sm);
+  animation: progressFill 2s ease-out forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes progressFill {
+  to {
+    width: 100%;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .skills {
+    padding: 80px 0;
+  }
+  
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .terminal-content {
+    padding: 1.5rem;
+  }
+  
+  .skill-item {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    text-align: left;
+  }
+  
+  .skill-bar {
+    order: 2;
+  }
+  
+  .skill-years {
+    order: 3;
+    text-align: left;
+  }
+  
+  .terminal-header {
+    padding: 0.75rem;
+  }
+  
+  .terminal-title {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .terminal-content {
+    padding: 1rem;
+  }
+  
+  .command-line, .output-line {
+    font-size: 0.9rem;
+  }
+  
+  .timestamp {
+    font-size: 0.7rem;
+  }
+  
+  .category-title {
+    font-size: 1rem;
+  }
+  
+  .skill-name {
+    font-size: 0.9rem;
+  }
+  
+  .progress-text {
+    font-size: 0.7rem;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .terminal-header,
+  .terminal-content {
+    border-width: 3px;
+  }
+  
+  .skill-bar {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .matrix-lines,
+  .cursor,
+  .skill-progress::before {
+    animation: none;
+  }
+  
+  .skill-item:hover {
+    transform: none;
+  }
+}
